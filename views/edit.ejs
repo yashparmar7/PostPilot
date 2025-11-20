@@ -5,15 +5,43 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Edit Post</title>
         <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     </head>
     <body>
-        <h2>Edit your post</h2>
+        <nav class="nav">
+            <div class="container">
+                <a href="/posts" class="nav-brand">PostPilot</a>
+                <div class="nav-links">
+                    <a href="/posts">Home</a>
+                    <a href="/posts/new">New Post</a>
+                </div>
+            </div>
+        </nav>
+        <div class="container">
+            <h1>Edit Post</h1>
 
-        <p>Post Id :<%= post.id %></p>
-        <p>Post Username :<b> @<%= post.username %></b></p>
-        <form method="post" action="/posts/<%= post.id %>?_method=PATCH">
-            <textarea name="content"><%= post.content%></textarea> <br><br>
-            <button>Submit</button>
-        </form>
+            <div class="post-info"
+                style="background: rgba(255, 255, 255, 0.95); padding: 20px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);">
+                <p><strong>Post ID:</strong> <%= post.id %></p>
+                <p><strong>Username:</strong> @<%= post.username %></p>
+            </div>
+
+            <form method="post" action="/posts/<%= post.id %>?_method=PATCH">
+                <label for="content"><i class="fas fa-edit"></i>
+                    Content:</label>
+                <textarea name="content" id="content"
+                    placeholder="Update your post content..."
+                    required><%= post.content %></textarea>
+
+                <button type="submit"><i class="fas fa-save"></i> Update
+                    Post</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="/posts"><i class="fas fa-arrow-left"></i> Back to
+                    Posts</a>
+            </div>
+        </div>
     </body>
 </html>
