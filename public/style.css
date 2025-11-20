@@ -9,7 +9,8 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: #f9f9f9;
     color: #1f1f1f;
-    padding: 80px 24px;
+    padding: 120px 24px 40px;
+    /* Adjusted for nav */
     min-height: 100vh;
     line-height: 1.6;
 }
